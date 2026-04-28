@@ -1,0 +1,149 @@
+{
+  "name": "concerto-manager-lite",
+  "version": "0.1.0",
+  "private": true,
+  "main": "electron/main.js",
+  "workspaces": [
+    "client",
+    "server",
+    "shared"
+  ],
+  "scripts": {
+    "dev": "concurrently \"npm run dev:server\" \"npm run dev:client\"",
+    "dev:client": "npm run dev --workspace=client",
+    "dev:server": "npm run dev --workspace=server",
+    "build": "npm run build --workspace=client",
+    "start": "npm run start --workspace=server",
+    "electron:dev": "concurrently \"npm run dev:server\" \"npm run dev:client\" \"sleep 3 && electron .\"",
+    "electron:build": "npm run build && electron-builder",
+    "electron:build:mac": "npm run build && npx @electron/rebuild --version 41.2.0 --arch arm64 --force && electron-builder --mac",
+    "electron:build:win": "npm run build && npx @electron/rebuild --version 41.2.0 --arch x64 --force && electron-builder --win",
+    "electron:build:mas": "npm run build && npx @electron/rebuild --version 41.2.0 --arch arm64 --force && electron-builder --mac --config.mac.target=mas --arch universal",
+    "rebuild": "npx @electron/rebuild --version 41.2.0 --arch arm64 --force"
+  },
+  "build": {
+    "appId": "com.concerto.manager",
+    "productName": "Concerto Manager",
+    "afterPack": "./build/afterPack.js",
+    "directories": {
+      "output": "/tmp/concerto-build"
+    },
+    "files": [
+      "electron/**/*",
+      "server/src/**/*",
+      "shared/**/*",
+      "client/dist/**/*",
+      "node_modules/**/*",
+      "!**/node_modules/.cache",
+      "!node_modules/electron/**",
+      "!node_modules/electron-builder/**",
+      "!node_modules/@electron/**",
+      "!node_modules/app-builder-lib/**",
+      "!node_modules/builder-util/**"
+    ],
+    "extraResources": [
+      {
+        "from": "server/src",
+        "to": "server/src"
+      },
+      {
+        "from": "client/dist",
+        "to": "client/dist"
+      }
+    ],
+    "mac": {
+      "category": "public.app-category.music",
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "arm64",
+            "x64"
+          ]
+        }
+      ],
+      "identity": "Lin Kaijie (U94ZKKKLV4)",
+      "hardenedRuntime": true,
+      "gatekeeperAssess": false,
+      "forceCodeSigning": true,
+      "entitlements": "build/entitlements.mac.plist",
+      "entitlementsInherit": "build/entitlements.mac.plist"
+    },
+    "dmg": {
+      "title": "Concerto Manager",
+      "contents": [
+        {
+          "x": 130,
+          "y": 220
+        },
+        {
+          "x": 410,
+          "y": 220,
+          "type": "link",
+          "path": "/Applications"
+        }
+      ]
+    },
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
+    },
+    "linux": {
+      "target": [
+        "AppImage"
+      ],
+      "category": "Audio"
+    },
+    "mas": {
+      "type": "distribution",
+      "hardenedRuntime": false,
+      "identity": "00FB7E9DF9F84490017880F40DABCCDE8F01BD6C",
+      "entitlements": "build/entitlements.mas.plist",
+      "entitlementsInherit": "build/entitlements.mas.inherit.plist",
+      "provisioningProfile": "build/embedded.provisionprofile",
+      "target": [
+        {
+          "target": "mas",
+          "arch": [
+            "universal"
+          ]
+        }
+      ]
+    },
+    "asar": true,
+    "asarUnpack": [
+      "node_modules/better-sqlite3/**/*"
+    ]
+  },
+  "dependencies": {
+    "adm-zip": "^0.5.16",
+    "archiver": "^7.0.1",
+    "bcryptjs": "^3.0.3",
+    "better-sqlite3": "^12.9.0",
+    "cors": "^2.8.5",
+    "express": "^4.21.2",
+    "jsonwebtoken": "^9.0.3",
+    "multer": "^1.4.5-lts.1",
+    "node-cron": "^3.0.3",
+    "uuid": "^11.1.0"
+  },
+  "devDependencies": {
+    "@electron/rebuild": "^4.0.3",
+    "concurrently": "^9.1.2",
+    "electron": "^41.2.0",
+    "electron-builder": "^26.8.1"
+  }
+}

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <!-- Required for Mac App Store submission -->
+  <key>com.apple.security.app-sandbox</key>
+  <true/>
+
+  <!-- V8/Node.js requires JIT compilation; allowed in MAS with this entitlement -->
+  <key>com.apple.security.cs.allow-jit</key>
+  <true/>
+
+  <!-- Local Express server bound to 127.0.0.1 only -->
+  <key>com.apple.security.network.server</key>
+  <true/>
+
+  <!-- HTTP fetch calls from renderer to local server -->
+  <key>com.apple.security.network.client</key>
+  <true/>
+
+  <!-- Export PDF/HTML/ZIP to user-chosen save locations -->
+  <key>com.apple.security.files.user-selected.read-write</key>
+  <true/>
+</dict>
+</plist>

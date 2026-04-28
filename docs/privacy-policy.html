@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>隱私政策 / Privacy Policy — Concerto Manager</title>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif; max-width: 800px; margin: 40px auto; padding: 0 24px; color: #1d1d1f; line-height: 1.7; }
+    h1 { font-size: 2rem; margin-bottom: 4px; }
+    h2 { font-size: 1.25rem; margin-top: 2em; border-bottom: 1px solid #e5e5e5; padding-bottom: 4px; }
+    .meta { color: #6e6e73; font-size: 0.9rem; margin-bottom: 2em; }
+    a { color: #0066cc; }
+    @media (prefers-color-scheme: dark) {
+      body { background: #1c1c1e; color: #f5f5f7; }
+      h2 { border-color: #3a3a3c; }
+      a { color: #2997ff; }
+    }
+  </style>
+</head>
+<body>
+
+<h1>隱私政策 / Privacy Policy</h1>
+<p class="meta">最後更新 Last updated: 2026-04-18</p>
+
+<p>
+  本政策適用於 <strong>Concerto Manager</strong>（以下稱「本應用程式」），由 Lin Kaijie 開發。本應用程式設計為完全離線運作，所有資料儲存於您的本機裝置上。
+</p>
+<p>
+  This policy applies to <strong>Concerto Manager</strong> (the "App"), developed by Lin Kaijie. The App is designed to operate entirely offline; all data is stored locally on your device.
+</p>
+
+<h2>1. 資料收集與儲存 / Data Collection and Storage</h2>
+<p>
+  本應用程式<strong>不會</strong>向任何伺服器、雲端服務或第三方傳送任何資料。您在應用程式中輸入的所有資訊（包括成員姓名、聯絡資料、演奏資訊及座位安排）均儲存於您裝置本機的 SQLite 資料庫，路徑為：
+</p>
+<p><code>~/Library/Containers/com.concerto.manager/Data/Library/Application Support/Concerto Manager/</code></p>
+<p>
+  The App does <strong>not</strong> transmit any data to external servers, cloud services, or third parties. All information you enter—including member names, contact details, instrument/section data, and seating arrangements—is stored in a local SQLite database on your device.
+</p>
+
+<h2>2. 儲存的個人資料類型 / Types of Personal Data Stored</h2>
+<ul>
+  <li>姓名 / Full name</li>
+  <li>電子郵件地址（選填）/ Email address (optional)</li>
+  <li>電話號碼（選填）/ Phone number (optional)</li>
+  <li>樂器 / 聲部資訊 / Instrument and section information</li>
+  <li>座位偏好 / Seating preferences</li>
+</ul>
+<p>所有資料僅供您本人在本機裝置上使用，絕不離開您的裝置。<br>
+All data is for your personal use on your local device only and never leaves your device.</p>
+
+<h2>3. 帳號與認證 / Accounts and Authentication</h2>
+<p>
+  本應用程式包含本機帳號系統。帳號僅儲存於本機資料庫，密碼以 bcrypt 加密雜湊儲存。不存在遠端帳號系統或第三方身分認證。
+</p>
+<p>
+  The App includes a local account system. Accounts are stored only in the local database; passwords are stored as bcrypt hashes. There is no remote account system or third-party identity provider.
+</p>
+
+<h2>4. 備份 / Backups</h2>
+<p>
+  本應用程式支援將資料備份至您選擇的本機資料夾，並可選擇 AES-256-GCM 加密。備份檔案僅儲存於您指定的本機路徑，不會上傳至任何外部服務。
+</p>
+<p>
+  The App supports backing up data to a local folder of your choosing, with optional AES-256-GCM encryption. Backup files are stored only at the local path you specify and are never uploaded to any external service.
+</p>
+
+<h2>5. 網路使用 / Network Usage</h2>
+<p>
+  本應用程式在您的裝置上執行一個本機 HTTP 伺服器（繫結至 127.0.0.1），供應用程式的使用者介面與後端通訊使用。此伺服器不對外部網路開放，不傳送任何資料至網際網路。
+</p>
+<p>
+  The App runs a local HTTP server bound to 127.0.0.1 to facilitate communication between the user interface and the backend. This server is not accessible from the internet and does not transmit any data externally.
+</p>
+
+<h2>6. 第三方服務 / Third-Party Services</h2>
+<p>
+  本應用程式不使用任何第三方分析、廣告或追蹤服務。
+</p>
+<p>
+  The App does not use any third-party analytics, advertising, or tracking services.
+</p>
+
+<h2>7. 兒童隱私 / Children's Privacy</h2>
+<p>
+  本應用程式不針對 13 歲以下兒童，且不刻意收集兒童的個人資料。
+</p>
+<p>
+  The App is not directed at children under 13 and does not knowingly collect personal data from children.
+</p>
+
+<h2>8. 您的資料控制權 / Your Data Control</h2>
+<p>
+  由於所有資料均儲存於本機，您可隨時直接刪除應用程式容器資料夾以完全移除所有資料。卸載本應用程式後，如需徹底清除，請手動刪除上述路徑的資料夾。
+</p>
+<p>
+  Since all data is stored locally, you can permanently delete all data at any time by removing the App's container folder. To fully purge data after uninstalling, manually delete the folder at the path listed in Section 1.
+</p>
+
+<h2>9. 政策變更 / Policy Changes</h2>
+<p>
+  若本政策有重大變更，我們將更新本頁面的「最後更新」日期。建議您定期查閱。
+</p>
+<p>
+  If we make material changes to this policy, we will update the "Last updated" date above. We encourage you to review this page periodically.
+</p>
+
+<h2>10. 聯絡方式 / Contact</h2>
+<p>
+  如有任何隱私相關問題，請聯絡：<br>
+  For any privacy-related questions, please contact:<br>
+  <a href="mailto:kevin.lin.49361128@gmail.com">kevin.lin.49361128@gmail.com</a>
+</p>
+
+</body>
+</html>

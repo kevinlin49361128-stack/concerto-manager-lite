@@ -1,0 +1,7 @@
+node_modules/
+client/dist/
+/tmp/
+*.log
+.DS_Store
+data/
+build/embedded.provisionprofile
