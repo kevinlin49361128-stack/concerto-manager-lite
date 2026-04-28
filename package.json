@@ -18,7 +18,7 @@
     "electron:build": "npm run build && electron-builder",
     "electron:build:mac": "npm run build && npx @electron/rebuild --version 41.2.0 --arch arm64 --force && electron-builder --mac",
     "electron:build:win": "npm run build && npx @electron/rebuild --version 41.2.0 --arch x64 --force && electron-builder --win",
-    "electron:build:mas": "npm run build && npx @electron/rebuild --version 41.2.0 --arch arm64 --force && electron-builder --mac --config.mac.target=mas --arch universal",
+    "electron:build:mas": "npm run build && npx @electron/rebuild --version 41.2.0 --arch arm64 --force && electron-builder --mac --config.mac.target=mas --universal",
     "rebuild": "npx @electron/rebuild --version 41.2.0 --arch arm64 --force"
   },
   "build": {
